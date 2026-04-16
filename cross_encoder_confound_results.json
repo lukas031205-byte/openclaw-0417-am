@@ -1,0 +1,62 @@
+{
+  "experiment": "Cross-Encoder Confound Resolution \u2014 TrACE-Video D#1",
+  "protocol": "0416-PM exact reproduction (N=20, N_AUGS=5, same augmentations)",
+  "n_images": 20,
+  "n_augs_per_image": 5,
+  "n_pairs": 100,
+  "seed": 42,
+  "models": {
+    "clip": "ViT-B/32 (openai)",
+    "dinov2": "ViT-S/14 (facebookresearch/dinov2)"
+  },
+  "descriptive": {
+    "clip_l2_mean": 0.4157,
+    "clip_l2_std": 0.1873,
+    "clip_cos_mean": 0.896,
+    "clip_cos_std": 0.0768,
+    "dino_l2_mean": 0.4781,
+    "dino_l2_std": 0.2359
+  },
+  "correlations": {
+    "same_model_CLIP": {
+      "description": "CLIP L2 vs (1 - CLIP cosine)",
+      "pearson_r": 0.9537,
+      "pearson_p": 1.37e-11,
+      "ci_lo": 0.9318,
+      "ci_hi": 0.9687,
+      "spearman_r": 1.0,
+      "spearman_p": 0.0,
+      "reproduces_0416pm": true,
+      "original_0416pm_r": 0.9895
+    },
+    "cross_encoder": {
+      "description": "DINOv2 L2 vs (1 - CLIP cosine) \u2014 PRIMARY HONEST TEST",
+      "pearson_r": 0.6117,
+      "pearson_p": 1.3691e-11,
+      "ci_lo": 0.472,
+      "ci_hi": 0.7215,
+      "spearman_r": 0.4954,
+      "spearman_p": 1.6072e-07,
+      "honest_r": 0.6117
+    },
+    "between_model": {
+      "description": "DINOv2 L2 vs CLIP L2",
+      "pearson_r": 0.7301,
+      "pearson_p": 6.8418e-18,
+      "ci_lo": 0.623,
+      "ci_hi": 0.8103,
+      "spearman_r": 0.7301,
+      "spearman_p": 6.8418e-18
+    }
+  },
+  "verdict": {
+    "same_model_confound_confirmed": true,
+    "message": "SAME-MODEL CONFOUND CONFIRMED. The original r=0.9895 (0.9537 reproduced) collapses to r=0.6117 when using DINOv2 as the independent evaluator. The CLIP-only result was inflated by same-model measurement covariance.",
+    "original_r": 0.9895,
+    "reproduced_same_model_r": 0.9537,
+    "honest_cross_encoder_r": 0.6117,
+    "r_collapse": -0.342,
+    "threshold_cross_encoder": 0.6,
+    "cross_encoder_passes": true
+  }
+}
